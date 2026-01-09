@@ -1,0 +1,117 @@
+int irPin = 2;
+int ledPin = 13;
+void setup() {
+  // put your setup code here, to run once:
+  pinMode(irPin, INPUT);
+  pinMode(ledPin, OUTPUT);
+  Serial.begin(9600);
+  Serial.println("IR Sensor Test Started...");
+}
+
+void loop() {
+  // put your main code here, to run repeatedly:
+  int irValue = digitalRead(irPin);
+
+  if (irValue == LOW)
+  {
+    digitalWrite(ledPin, HIGH);
+    Serial.println("OBJECT DETECTED");
+  }
+  else
+  {
+    digitalWrite(ledPin, LOW);
+    Serial.println(" NO OBJECT ");
+  }
+}
+jan5
+
+
+int trigpin = 3;
+int echopin = 4;
+
+int greenLED = 8;
+int redLED = 9;
+
+long duration;
+int distance;
+
+void setup()
+{
+  pinMode(trigpin, OUTPUT);
+  pinMode(echopin, INPUT);
+
+   pinMode(greenLED, OUTPUT);
+  pinMode(redLED, OUTPUT);
+
+  Serial.begin(9600);
+}
+
+void loop()
+{
+  digitalWrite(trigpin, LOW);
+  delayMicroseconds(2);
+  digitalWrite(trigpin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigpin, LOW);
+
+  duration = pulseIn(echopin, HIGH);
+  distance = duration * 0.034 / 2;
+
+  Serial.print("distance:");
+  Serial.print(distance);
+  Serial.println(" cm");
+  
+
+    // LED logic
+  if (distance <= 20)
+  {
+    digitalWrite(greenLED, HIGH);
+    digitalWrite(redLED, LOW);
+  }
+  else
+  {
+    digitalWrite(greenLED, LOW);
+    digitalWrite(redLED, HIGH);
+  }
+
+  delay(500);
+}
+}jan5
+
+
+int IN1 = 10;
+int IN2 = 11;
+int EN1 = 9; // Use a PWM pin
+
+void setup() {
+  pinMode(IN1, OUTPUT);
+  pinMode(IN2, OUTPUT);
+  pinMode(EN1, OUTPUT);
+}
+
+void loop() { 
+  // Run forward at half speed
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+  analogWrite(EN1, 128); // Speed 0-255
+  delay(2000); 
+
+  // Stop the motor
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, LOW);
+  analogWrite(EN1, 0);
+  delay(1000); 
+
+  // Run in reverse at full speed
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, HIGH);
+  analogWrite(EN1, 255); // Speed 0-255
+  delay(2000); 
+
+  // Stop the motor
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, LOW);
+  analogWrite(EN1, 0); 
+  delay(1000);
+}
+jan7
